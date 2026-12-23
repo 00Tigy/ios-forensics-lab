@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+05_logs/
+emails/
+results/scan_*.json
