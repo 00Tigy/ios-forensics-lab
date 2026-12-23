@@ -1,6 +1,8 @@
 # iOS Forensics Lab
 
-A digital forensics project on the iPhone 12 Pro Max. The Python scanner records which device information and iOS services are accessible over USB as host trust and the device lock state change. The project also includes a literature and vendor review of hardware acquisition options for the iPhone 12 generation.
+A digital forensics project on the iPhone 12 Pro Max. The Python scanner records which device information and iOS services are accessible over USB as host trust and the device lock state change. The scanner was developed alongside a separate literature and vendor review of hardware acquisition options for the iPhone 12 generation.
+
+The scanner can also be used to probe USB access on other iPhone models. Available services depend on the iOS version, lock state, and host pairing status. The results below were measured on an iPhone 12 Pro Max.
 
 ## What the scanner checks
 
@@ -58,7 +60,9 @@ The experiment used an iPhone 12 Pro Max (`iPhone13,4`) running iOS 27.0.1 (buil
 | Trusted | All three queries succeeded | All three queries succeeded | Lockdown responded. All three service starts returned `PasswordRequiredError`. |
 | Unknown | Service startup stopped locally with `NotPairedError` | Service startup stopped locally with `NotPairedError` | USBMUX was unavailable during this run. |
 
-The successful queries covered directory listings, app metadata, and diagnostics. The hardware component was a separate assessment based on technical publications and vendor correspondence.
+On the trusted host, the unlocked and locked AFU runs returned identical service responses, covering 11 AFC directory entries, 250 application records, and four diagnostic categories. In the unknown-host BFU run, USBMUX was unavailable, so the scanner could not attempt the iOS service queries.
+
+[Full results matrix](results/evaluation.csv)
 
 ## Project files
 
